@@ -902,7 +902,7 @@ if __name__ == "__main__":
         sch_recordings = {}
 
         def do_start_record(name1):
-            ch_name = name1.split("_")[0]
+            ch_name = name1.rsplit("_", 2)[0]
             ch = ch_name.replace(" ", "_")
             for char in FORBIDDEN_CHARS:
                 ch = ch.replace(char, "")
@@ -1063,7 +1063,7 @@ if __name__ == "__main__":
                         status = _("Recording")
                 YukiGUI.statusrec_lbl.setText("{}: {}".format(_("Status"), status))
             except Exception:
-                pass
+                logger.exception("record_timer failed")
 
         def delrecord_clicked():
             schCurrentRow = YukiGUI.schedulers.currentRow()
